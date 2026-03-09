@@ -1,34 +1,18 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
+    <div className="lab-container">
+      <h1>Web Tasarimi ve Programlama</h1>
+      <h2>LAB-1</h2>
+      <p>Ad Soyad: [Kendi Adin]</p>
+      <p>Ogrenci No: [Numaran]</p>
+      <p>Bölüm: [Bolumun]</p>
+      <p>Hobiler: [Hobilerin (orn. kitap okumak, oyun oynamak)]</p>
+      <p className="lab-note">
+        Bu sayfa, Web Tasarimi ve Programlama dersi LAB-1 kapsaminda olusturulmustur.
       </p>
-    </>
+    </div>
   )
 }
 
