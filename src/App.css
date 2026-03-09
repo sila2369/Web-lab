@@ -1,46 +1,166 @@
-.lab-container {
-  max-width: 720px;
-  margin: 3rem auto;
-  padding: 2.5rem 2rem;
-  border-radius: 16px;
-  background: linear-gradient(135deg, #0f172a, #020617);
-  color: #e5e7eb;
-  box-shadow:
-    0 20px 40px rgba(15, 23, 42, 0.7),
-    0 0 0 1px rgba(148, 163, 184, 0.15);
-  text-align: left;
+/* Genel reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.lab-container h1 {
-  font-size: 2rem;
-  margin-bottom: 0.25rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #38bdf8;
-}
-
-.lab-container h2 {
-  font-size: 1.35rem;
-  margin-bottom: 1.5rem;
-  font-weight: 500;
-  color: #e5e7eb;
-}
-
-.lab-container p {
-  margin: 0.35rem 0;
-  font-size: 1rem;
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   line-height: 1.6;
-}
-
-.lab-container p span.label {
-  font-weight: 600;
+  background: #020617;
   color: #e5e7eb;
 }
 
-.lab-note {
-  margin-top: 1.75rem;
-  padding-top: 1rem;
-  border-top: 1px dashed rgba(148, 163, 184, 0.4);
+main {
+  max-width: 960px;
+  margin: 2rem auto 3rem;
+  padding: 0 1rem;
+}
+
+header {
+  background: #020617;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.header-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.site-title {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 1rem;
+}
+
+nav a {
+  color: #e5e7eb;
+  text-decoration: none;
   font-size: 0.95rem;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+section {
+  margin-top: 2rem;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+h2 {
+  font-size: 1.4rem;
+  margin: 1.5rem 0 0.75rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+  margin: 1rem 0 0.5rem;
+}
+
+p {
+  margin: 0.5rem 0;
+}
+
+ul {
+  margin-left: 1.25rem;
+}
+
+figure {
+  margin: 1rem 0;
+}
+
+figure img {
+  max-width: 180px;
+  border-radius: 999px;
+  display: block;
+}
+
+figure figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: #9ca3af;
+}
+
+/* Skip link: normalde gizli, Tab ile gorunur */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 0;
+  background: #1e3a8a;
+  color: white;
+  padding: 8px 16px;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* Focus gostergesi -- ASLA kaldirma */
+:focus {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* Form stilleri */
+.form-group {
+  margin-bottom: 1rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #4b5563;
+  border-radius: 4px;
+  background: #020617;
+  color: #e5e7eb;
+}
+
+.error-msg {
+  color: #f97373;
+  font-size: 0.85rem;
+}
+
+button[type='submit'] {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button[type='submit']:hover {
+  background: #1d4ed8;
+}
+
+footer {
+  border-top: 1px solid rgba(148, 163, 184, 0.25);
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.9rem;
   color: #9ca3af;
 }
