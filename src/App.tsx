@@ -10,7 +10,7 @@ function App() {
 
       <header>
         <div className="header-inner">
-          <p className="site-title">[Ad Soyad]</p>
+          <p className="site-title">Sila Eraslan</p>
           <nav aria-label="Ana navigasyon">
             <ul>
               <li>
@@ -30,50 +30,89 @@ function App() {
       <main id="main-content">
         {/* Hakkımda */}
         <section id="hakkimda">
-          <h1>[Ad Soyad] - Kisisel Portfolyo</h1>
+          <h1>Sila Eraslan - Kisisel Portfolyo</h1>
 
           <h2>Hakkimda</h2>
 
-          <figure>
-            <img
-              src="profil.jpg"
-              alt="[Ad Soyad]'in vesikalik fotografi"
-            />
-            <figcaption>[Ad Soyad]</figcaption>
-          </figure>
+          <div className="about-content">
+            <figure>
+              <img
+                src="profil.jpg"
+                alt="Sila Eraslan'in vesikalik fotografi"
+              />
+              <figcaption>Sila Eraslan</figcaption>
+            </figure>
 
-          <p>
-            [Kendini tanitan 2–3 cumle: hangi bolumde okudugun, ilgi alanlarin,
-            hedeflerin vb.]
-          </p>
+            <div>
+              <p>
+                Ben Sila Eraslan, Firat Universitesi Yazilim Muhendisligi ogrencisiyim.
+                Ozellikle bulut bilisim ve veri alanindaki teknolojilerle calismaktan keyif aliyorum
+                ve bu alanlarda kendimi gelistirmeyi hedefliyorum.
+              </p>
 
-          <h3>Kullandigim Teknolojiler</h3>
-          <ul>
-            <li>HTML5 &amp; CSS3</li>
-            <li>JavaScript / TypeScript</li>
-            <li>React</li>
-            <li>[Baska bir teknoloji]</li>
-          </ul>
+              <h3>Ilgi Alanlarim ve Teknolojiler</h3>
+              <ul
+                className="skill-tags"
+                role="list"
+                aria-label="Beceri etiketleri"
+              >
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>JavaScript</li>
+                <li>TypeScript</li>
+                <li>React</li>
+                <li>Bulut bilisim</li>
+                <li>Veri odakli teknolojiler</li>
+              </ul>
+            </div>
+          </div>
         </section>
 
         {/* Projelerim */}
         <section id="projeler">
           <h2>Projelerim</h2>
 
-          <article>
-            <h3>[Proje 1 Adi]</h3>
-            <p>[Proje 1 icin kisa aciklama]</p>
-            <p>Kullanilan teknolojiler: [HTML, CSS, JS ...]</p>
-            {/* Varsa ekran goruntusu */}
-            {/* <img src="proje1.png" alt="[Proje 1 ekran goruntusunun aciklamasi]" /> */}
-          </article>
+          <div className="project-grid">
+            <article className="project-card">
+              {/* <img src="restoran-otomasyon.jpg" alt="Restoran otomasyon arayuzu ekran goruntusu" /> */}
+              <h3>Restoran Otomasyonu</h3>
+              <p>
+                Restoran siparis ve masa yonetimini tek bir panelden takip etmeyi saglayan,
+                garson ve mutfak arasindaki sureci hizlandiran bir otomasyon sistemi.
+              </p>
+              <ul className="skill-tags" role="list" aria-label="Restoran otomasyonu teknolojileri">
+                <li>C#</li>
+                <li>DevExpress</li>
+              </ul>
+            </article>
 
-          <article>
-            <h3>[Proje 2 Adi]</h3>
-            <p>[Proje 2 icin kisa aciklama]</p>
-            <p>Kullanilan teknolojiler: [React, TS ...]</p>
-            {/* <img src="proje2.png" alt="[Proje 2 ekran goruntusunun aciklamasi]" /> */}
-          </article>
+            <article className="project-card">
+              {/* <img src="ikinci-el-kitap.jpg" alt="2. el kitap satis uygulamasi arayuzu" /> */}
+              <h3>2. El Kitap Satis Uygulamasi</h3>
+              <p>
+                Kullanicilarin ellerindeki kitaplari ilana koyabildigi, diger kullanicilarin da
+                bu kitaplari kategorilere gore arayip satin alabildigi bir web uygulamasi.
+              </p>
+              <ul className="skill-tags" role="list" aria-label="2. el kitap satis uygulamasi teknolojileri">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+              </ul>
+            </article>
+
+            <article className="project-card">
+              {/* <img src="duygusal-navigasyon.jpg" alt="Duygusal navigasyon proje arayuzu" /> */}
+              <h3>Duygusal Navigasyon Projesi</h3>
+              <p>
+                Kullanici duygu durumuna gore arayuzdeki renkleri, onerilen icerikleri ve
+                yonlendirmeleri degistiren deneyim odakli bir navigasyon calismasi.
+              </p>
+              <ul className="skill-tags" role="list" aria-label="Duygusal navigasyon teknolojileri">
+                <li>React</li>
+                <li>TypeScript</li>
+              </ul>
+            </article>
+          </div>
         </section>
 
         {/* Iletisim */}
@@ -161,7 +200,7 @@ function App() {
       </main>
 
       <footer>
-        <p>&copy; 2025 [Ad Soyad]. Tum haklari saklidir.</p>
+        <p>&copy; 2025 Sila Eraslan. Tum haklari saklidir.</p>
       </footer>
     </>
   )
