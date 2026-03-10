@@ -1,207 +1,265 @@
-import './App.css'
+import { useEffect, useMemo, useState } from 'react'
+import Alert from './components/Alert'
+import Button from './components/Button'
+import Card from './components/Card'
+import Input from './components/Input'
+import UIKit from './pages/UIKit'
 
 function App() {
+  const [view, setView] = useState<'portfolio' | 'uikit'>(() => (window.location.hash === '#uikit' ? 'uikit' : 'portfolio'))
+  const [showWelcome, setShowWelcome] = useState(true)
+
+  useEffect(() => {
+    const onHashChange = () => {
+      setView(window.location.hash === '#uikit' ? 'uikit' : 'portfolio')
+    }
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [])
+
+  const projects = useMemo(
+    () => [
+      {
+        title: 'Restoran Otomasyonu',
+        description:
+          'Restoran sipariş ve masa yönetimini tek bir panelden takip etmeyi sağlayan, garson ve mutfak arasındaki süreci hızlandıran bir otomasyon sistemi.',
+        tags: ['C#', 'DevExpress'],
+      },
+      {
+        title: '2. El Kitap Satış Uygulaması',
+        description:
+          'Kullanıcıların ellerindeki kitapları ilana koyabildiği, diğer kullanıcıların da bu kitapları kategorilere göre arayıp satın alabildiği bir web uygulaması.',
+        tags: ['HTML', 'CSS', 'JavaScript'],
+      },
+      {
+        title: 'Duygusal Navigasyon Projesi',
+        description:
+          'Kullanıcı duygu durumuna göre arayüzdeki renkleri, önerilen içerikleri ve yönlendirmeleri değiştiren deneyim odaklı bir navigasyon çalışması.',
+        tags: ['React', 'TypeScript'],
+      },
+    ],
+    [],
+  )
+
   return (
     <>
-      {/* Skip link */}
-      <a href="#main-content" className="skip-link">
-        Ana icerige atla
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-0 focus:left-0 bg-blue-800 text-white p-2 z-50"
+      >
+        Ana içeriğe atla
       </a>
 
-      <header>
-        <div className="header-inner">
-          <p className="site-title">Sila Eraslan</p>
-          <nav aria-label="Ana navigasyon">
-            <ul>
+      <button
+        type="button"
+        onClick={() => document.documentElement.classList.toggle('dark')}
+        className="fixed top-4 right-4 z-50 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 p-2 rounded-full shadow-lg hover:scale-110 transition-transform"
+        aria-label="Tema değiştir"
+      >
+        <span className="dark:hidden">&#9790;</span>
+        <span className="hidden dark:inline">&#9728;</span>
+      </button>
+
+      <header className="sticky top-0 z-40 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700">
+        <div className="max-w-6xl mx-auto px-4 py-3 flex flex-col sm:flex-row justify-between items-center gap-3">
+          <h1 className="text-xl font-bold text-blue-800 dark:text-blue-300">Sıla Eraslan</h1>
+          <nav aria-label="Ana navigasyon" className="w-full sm:w-auto">
+            <ul className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
               <li>
-                <a href="#hakkimda">Hakkimda</a>
+                <a
+                  href="#hakkimda"
+                  className="block text-center sm:text-left px-3 py-2 rounded-lg hover:bg-blue-800 hover:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 dark:hover:bg-blue-600"
+                >
+                  Hakkımda
+                </a>
               </li>
               <li>
-                <a href="#projeler">Projeler</a>
+                <a
+                  href="#projeler"
+                  className="block text-center sm:text-left px-3 py-2 rounded-lg hover:bg-blue-800 hover:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 dark:hover:bg-blue-600"
+                >
+                  Projeler
+                </a>
               </li>
               <li>
-                <a href="#iletisim">Iletisim</a>
+                <a
+                  href="#iletisim"
+                  className="block text-center sm:text-left px-3 py-2 rounded-lg hover:bg-blue-800 hover:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 dark:hover:bg-blue-600"
+                >
+                  İletişim
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#uikit"
+                  className="block text-center sm:text-left px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                  UI Kit
+                </a>
               </li>
             </ul>
           </nav>
         </div>
       </header>
 
-      <main id="main-content">
-        {/* Hakkımda */}
-        <section id="hakkimda">
-          <h1>Sila Eraslan - Kisisel Portfolyo</h1>
-
-          <h2>Hakkimda</h2>
-
-          <div className="about-content">
-            <figure>
-              <img
-                src="profil.jpg"
-                alt="Sila Eraslan'in vesikalik fotografi"
-              />
-              <figcaption>Sila Eraslan</figcaption>
-            </figure>
-
-            <div>
-              <p>
-                Ben Sila Eraslan, Firat Universitesi Yazilim Muhendisligi ogrencisiyim.
-                Ozellikle bulut bilisim ve veri alanindaki teknolojilerle calismaktan keyif aliyorum
-                ve bu alanlarda kendimi gelistirmeyi hedefliyorum.
-              </p>
-
-              <h3>Ilgi Alanlarim ve Teknolojiler</h3>
-              <ul
-                className="skill-tags"
-                role="list"
-                aria-label="Beceri etiketleri"
-              >
-                <li>HTML5</li>
-                <li>CSS3</li>
-                <li>JavaScript</li>
-                <li>TypeScript</li>
-                <li>React</li>
-                <li>Bulut bilisim</li>
-                <li>Veri odakli teknolojiler</li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        {/* Projelerim */}
-        <section id="projeler">
-          <h2>Projelerim</h2>
-
-          <div className="project-grid">
-            <article className="project-card">
-              {/* <img src="restoran-otomasyon.jpg" alt="Restoran otomasyon arayuzu ekran goruntusu" /> */}
-              <h3>Restoran Otomasyonu</h3>
-              <p>
-                Restoran siparis ve masa yonetimini tek bir panelden takip etmeyi saglayan,
-                garson ve mutfak arasindaki sureci hizlandiran bir otomasyon sistemi.
-              </p>
-              <ul className="skill-tags" role="list" aria-label="Restoran otomasyonu teknolojileri">
-                <li>C#</li>
-                <li>DevExpress</li>
-              </ul>
-            </article>
-
-            <article className="project-card">
-              {/* <img src="ikinci-el-kitap.jpg" alt="2. el kitap satis uygulamasi arayuzu" /> */}
-              <h3>2. El Kitap Satis Uygulamasi</h3>
-              <p>
-                Kullanicilarin ellerindeki kitaplari ilana koyabildigi, diger kullanicilarin da
-                bu kitaplari kategorilere gore arayip satin alabildigi bir web uygulamasi.
-              </p>
-              <ul className="skill-tags" role="list" aria-label="2. el kitap satis uygulamasi teknolojileri">
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>JavaScript</li>
-              </ul>
-            </article>
-
-            <article className="project-card">
-              {/* <img src="duygusal-navigasyon.jpg" alt="Duygusal navigasyon proje arayuzu" /> */}
-              <h3>Duygusal Navigasyon Projesi</h3>
-              <p>
-                Kullanici duygu durumuna gore arayuzdeki renkleri, onerilen icerikleri ve
-                yonlendirmeleri degistiren deneyim odakli bir navigasyon calismasi.
-              </p>
-              <ul className="skill-tags" role="list" aria-label="Duygusal navigasyon teknolojileri">
-                <li>React</li>
-                <li>TypeScript</li>
-              </ul>
-            </article>
-          </div>
-        </section>
-
-        {/* Iletisim */}
-        <section id="iletisim">
-          <h2>Iletisim</h2>
-
-          <form action="#" method="POST" noValidate>
-            <fieldset>
-              <legend>Iletisim Formu</legend>
-
-              <div className="form-group">
-                <label htmlFor="name">Ad Soyad:</label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  required
-                  minLength={2}
-                  aria-describedby="name-error"
-                />
-                <small
-                  id="name-error"
-                  className="error-msg"
-                  role="alert"
-                ></small>
+      {view === 'uikit' ? (
+        <main id="main-content">
+          <UIKit />
+        </main>
+      ) : (
+        <div className="min-h-screen bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-100">
+          <main id="main-content" className="max-w-6xl mx-auto">
+            <section id="hakkimda" className="px-4 py-10 sm:py-14 space-y-6">
+              <div className="space-y-2">
+                <p className="text-sm text-gray-500 dark:text-gray-400">Kişisel Portföy</p>
+                <h2 className="text-3xl sm:text-4xl font-bold">Sıla Eraslan</h2>
+                <p className="text-gray-600 dark:text-gray-400 max-w-3xl">
+                  Ben Sıla Eraslan, Fırat Üniversitesi Yazılım Mühendisliği öğrencisiyim. Özellikle bulut bilişim ve
+                  veri alanındaki teknolojilerle çalışmaktan keyif alıyorum ve bu alanlarda kendimi geliştirmeyi
+                  hedefliyorum.
+                </p>
               </div>
 
-              <div className="form-group">
-                <label htmlFor="email">E-posta:</label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  required
-                  aria-describedby="email-error"
-                />
-                <small
-                  id="email-error"
-                  className="error-msg"
-                  role="alert"
-                ></small>
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="subject">Konu:</label>
-                <select
-                  id="subject"
-                  name="subject"
-                  required
-                  aria-describedby="subject-error"
+              {showWelcome && (
+                <Alert
+                  variant="info"
+                  title="Hoş geldiniz"
+                  dismissible
+                  onDismiss={() => {
+                    setShowWelcome(false)
+                  }}
                 >
-                  <option value="">-- Seciniz --</option>
-                  <option value="is">Is Teklifi</option>
-                  <option value="soru">Soru</option>
-                  <option value="oneri">Oneri</option>
-                </select>
-                <small
-                  id="subject-error"
-                  className="error-msg"
-                  role="alert"
-                ></small>
+                  Bu sayfa Tailwind CSS ile yeniden stillendi. Sağ üstten tema değiştirebilirsin.
+                </Alert>
+              )}
+
+              <div className="flex flex-col sm:flex-row gap-8 items-start">
+                <figure className="w-40 shrink-0">
+                  <img
+                    src="/profil.jpg"
+                    alt="Sıla Eraslan'ın vesikalık fotografı"
+                    className="aspect-square w-full rounded-full object-cover border border-gray-200 dark:border-gray-800"
+                  />
+                  <figcaption className="mt-3 text-center text-sm text-gray-500 dark:text-gray-400">
+                    Sıla Eraslan
+                  </figcaption>
+                </figure>
+
+                <div className="flex-1 space-y-4">
+                  <h3 className="text-xl font-semibold">İlgi Alanlarım ve Teknolojiler</h3>
+                  <ul className="flex flex-wrap gap-2" role="list" aria-label="Beceri etiketleri">
+                    {['HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'React', 'Bulut bilişim', 'Veri odaklı teknolojiler'].map(
+                      (t) => (
+                        <li
+                          key={t}
+                          className="px-3 py-1 rounded-full text-sm bg-blue-800 text-white dark:bg-blue-600"
+                        >
+                          {t}
+                        </li>
+                      ),
+                    )}
+                  </ul>
+                </div>
               </div>
+            </section>
 
-              <div className="form-group">
-                <label htmlFor="message">Mesajiniz:</label>
-                <textarea
-                  id="message"
-                  name="message"
-                  rows={5}
-                  required
-                  minLength={10}
-                  aria-describedby="message-error"
-                ></textarea>
-                <small
-                  id="message-error"
-                  className="error-msg"
-                  role="alert"
-                ></small>
+            <section id="projeler" className="px-4 py-10 sm:py-14 space-y-6">
+              <h2 className="text-2xl sm:text-3xl font-bold text-center text-blue-800 dark:text-blue-300">
+                Projelerim
+              </h2>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {projects.map((p) => (
+                  <Card
+                    key={p.title}
+                    variant="elevated"
+                    title={p.title}
+                    footer={
+                      <div className="flex flex-wrap gap-2">
+                        {p.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="text-xs px-2 py-1 rounded-full bg-blue-800 text-white dark:bg-blue-600"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    }
+                  >
+                    <p>{p.description}</p>
+                  </Card>
+                ))}
               </div>
+            </section>
 
-              <button type="submit">Gonder</button>
-            </fieldset>
-          </form>
-        </section>
-      </main>
+            <section id="iletisim" className="px-4 py-10 sm:py-14 space-y-6">
+              <h2 className="text-2xl sm:text-3xl font-bold text-center text-blue-800 dark:text-blue-300">
+                İletişim
+              </h2>
 
-      <footer>
-        <p>&copy; 2025 Sila Eraslan. Tum haklari saklidir.</p>
-      </footer>
+              <form className="max-w-2xl mx-auto space-y-4" noValidate>
+                <fieldset className="space-y-4 rounded-2xl border border-gray-200 dark:border-gray-800 p-6">
+                  <legend className="px-2 text-sm font-semibold text-gray-700 dark:text-gray-300">İletişim Formu</legend>
+
+                  <Input id="name" name="name" label="Ad Soyad" placeholder="Adınız Soyadınız" required minLength={2} />
+                  <Input
+                    id="email"
+                    name="email"
+                    label="E-posta"
+                    type="email"
+                    placeholder="ad@mail.com"
+                    helpText="Örnek: ad@mail.com"
+                    required
+                  />
+
+                  <div className="space-y-1">
+                    <label htmlFor="subject" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                      Konu
+                    </label>
+                    <select
+                      id="subject"
+                      name="subject"
+                      required
+                      className="w-full px-3 py-2 rounded-lg border border-gray-300 bg-white dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    >
+                      <option value="">-- Seçiniz --</option>
+                      <option value="is">İş Teklifi</option>
+                      <option value="soru">Soru</option>
+                      <option value="oneri">Öneri</option>
+                    </select>
+                  </div>
+
+                  <div className="space-y-1">
+                    <label htmlFor="message" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                      Mesajınız
+                    </label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      rows={5}
+                      required
+                      minLength={10}
+                      className="w-full px-3 py-2 rounded-lg border border-gray-300 bg-white dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      placeholder="Mesajınızı yazın..."
+                    />
+                  </div>
+
+                  <div className="flex justify-end">
+                    <Button type="submit" variant="primary" size="md">
+                      Gönder
+                    </Button>
+                  </div>
+                </fieldset>
+              </form>
+            </section>
+          </main>
+
+          <footer className="text-center px-4 py-10 bg-white dark:bg-gray-950 text-gray-500 dark:text-gray-400 border-t border-gray-200 dark:border-gray-800">
+            <p>&copy; 2025 Sıla Eraslan. Tüm hakları saklıdır.</p>
+          </footer>
+        </div>
+      )}
     </>
   )
 }
