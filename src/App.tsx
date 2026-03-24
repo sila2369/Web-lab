@@ -1,13 +1,31 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
+import type { Category, Project, SortField, SortOrder } from './types/project'
+import { fetchProjects } from './services/projectService'
+import { applyFilters } from './utils/projectHelpers'
 import Alert from './components/Alert'
 import Button from './components/Button'
 import Card from './components/Card'
 import Input from './components/Input'
 import UIKit from './pages/UIKit'
 
+const CATEGORY_LABELS: Record<Category | 'all', string> = {
+  all: 'Tümü',
+  frontend: 'Frontend',
+  fullstack: 'Fullstack',
+  backend: 'Backend',
+}
+
 function App() {
   const [view, setView] = useState<'portfolio' | 'uikit'>(() => (window.location.hash === '#uikit' ? 'uikit' : 'portfolio'))
   const [showWelcome, setShowWelcome] = useState(true)
+
+  const [projects, setProjects] = useState<Project[]>([])
+  const [search, setSearch] = useState('')
+  const [category, setCategory] = useState<Category | 'all'>('all')
+  const [sortField, setSortField] = useState<SortField>('year')
+  const [sortOrder, setSortOrder] = useState<SortOrder>('desc')
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     const onHashChange = () => {
@@ -17,29 +35,24 @@ function App() {
     return () => window.removeEventListener('hashchange', onHashChange)
   }, [])
 
-  const projects = useMemo(
-    () => [
-      {
-        title: 'Restoran Otomasyonu',
-        description:
-          'Restoran sipariş ve masa yönetimini tek bir panelden takip etmeyi sağlayan, garson ve mutfak arasındaki süreci hızlandıran bir otomasyon sistemi.',
-        tags: ['C#', 'DevExpress'],
-      },
-      {
-        title: '2. El Kitap Satış Uygulaması',
-        description:
-          'Kullanıcıların ellerindeki kitapları ilana koyabildiği, diğer kullanıcıların da bu kitapları kategorilere göre arayıp satın alabildiği bir web uygulaması.',
-        tags: ['HTML', 'CSS', 'JavaScript'],
-      },
-      {
-        title: 'Duygusal Navigasyon Projesi',
-        description:
-          'Kullanıcı duygu durumuna göre arayüzdeki renkleri, önerilen içerikleri ve yönlendirmeleri değiştiren deneyim odaklı bir navigasyon çalışması.',
-        tags: ['React', 'TypeScript'],
-      },
-    ],
-    [],
-  )
+  useEffect(() => {
+    async function load() {
+      try {
+        setLoading(true)
+        setError(null)
+        const data = await fetchProjects()
+        setProjects(data)
+      } catch (err) {
+        setError(err instanceof Error ? err.message : 'Bilinmeyen hata')
+      } finally {
+        setLoading(false)
+      }
+    }
+    load()
+  }, [])
+
+  const filtered = applyFilters(projects, search, category, sortField, sortOrder)
+  const categories: (Category | 'all')[] = ['all', 'frontend', 'fullstack', 'backend']
 
   return (
     <>
@@ -168,29 +181,90 @@ function App() {
                 Projelerim
               </h2>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {projects.map((p) => (
-                  <Card
-                    key={p.title}
-                    variant="elevated"
-                    title={p.title}
-                    footer={
-                      <div className="flex flex-wrap gap-2">
-                        {p.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="text-xs px-2 py-1 rounded-full bg-blue-800 text-white dark:bg-blue-600"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    }
+              {error && (
+                <Alert variant="error" title="Hata">
+                  {error}
+                </Alert>
+              )}
+
+              <div className="flex flex-col sm:flex-row gap-4 mb-8">
+                <div className="flex-1">
+                  <Input
+                    id="search"
+                    placeholder="Proje ara..."
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                  />
+                </div>
+                <div className="flex gap-2 flex-wrap">
+                  {categories.map((cat) => (
+                    <Button
+                      key={cat}
+                      variant={category === cat ? 'primary' : 'ghost'}
+                      size="sm"
+                      onClick={() => setCategory(cat)}
+                    >
+                      {CATEGORY_LABELS[cat]}
+                    </Button>
+                  ))}
+                </div>
+                <div className="flex gap-2 items-center">
+                  <select
+                    value={sortField}
+                    onChange={(e) => setSortField(e.target.value as SortField)}
+                    className="border rounded-lg px-3 py-2 dark:bg-gray-800 dark:text-white dark:border-gray-700 bg-white text-gray-900"
                   >
-                    <p>{p.description}</p>
+                    <option value="year">Yıl</option>
+                    <option value="title">Başlık</option>
+                  </select>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setSortOrder((o) => (o === 'asc' ? 'desc' : 'asc'))}
+                  >
+                    {sortOrder === 'asc' ? 'A-Z' : 'Z-A'}
+                  </Button>
+                </div>
+              </div>
+
+              {loading && (
+                <p className="text-center text-gray-500 dark:text-gray-400">Yükleniyor...</p>
+              )}
+
+              {!loading && filtered.length === 0 && (
+                <p className="text-center text-gray-500 dark:text-gray-400">Eşleşen proje bulunamadı.</p>
+              )}
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {filtered.map((project) => (
+                  <Card
+                    key={project.id}
+                    variant="elevated"
+                    title={project.title}
+                    image={project.image}
+                    imageAlt={`${project.title} ekran görüntüsü`}
+                  >
+                    <p className="text-sm mb-3">{project.description}</p>
+                    <div className="flex flex-wrap gap-1">
+                      {project.tech.map((t) => (
+                        <span
+                          key={t}
+                          className="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs px-2 py-0.5 rounded-full"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                    <p className="text-xs text-gray-400 dark:text-gray-500 mt-2">
+                      {project.year} · {project.category}
+                    </p>
                   </Card>
                 ))}
               </div>
+
+              <p className="text-sm text-gray-500 dark:text-gray-400 mt-4 text-center">
+                {filtered.length} / {projects.length} proje gösteriliyor
+              </p>
             </section>
 
             <section id="iletisim" className="px-4 py-10 sm:py-14 space-y-6">

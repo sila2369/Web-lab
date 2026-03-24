@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "title": "E-Ticaret Platformu",
+    "description": "React ve Node.js ile tam kapsamlı e-ticaret uygulaması.",
+    "tech": ["React", "Node.js", "MongoDB"],
+    "year": 2024,
+    "category": "fullstack",
+    "featured": true,
+    "image": "/vite.svg"
+  },
+  {
+    "id": 2,
+    "title": "Blog Uygulaması",
+    "description": "Next.js ile SEO dostu kişisel blog platformu.",
+    "tech": ["Next.js", "TypeScript", "Tailwind"],
+    "year": 2024,
+    "category": "frontend",
+    "featured": false,
+    "image": "/vite.svg"
+  },
+  {
+    "id": 3,
+    "title": "Hava Durumu API",
+    "description": "OpenWeather API ile anlık hava durumu sorgulama.",
+    "tech": ["JavaScript", "REST API", "CSS"],
+    "year": 2023,
+    "category": "frontend",
+    "featured": true,
+    "image": "/vite.svg"
+  },
+  {
+    "id": 4,
+    "title": "Görev Yöneticisi",
+    "description": "Drag-and-drop destekli Kanban tarzı görev panosu.",
+    "tech": ["React", "TypeScript", "DnD Kit"],
+    "year": 2024,
+    "category": "frontend",
+    "featured": false,
+    "image": "/vite.svg"
+  },
+  {
+    "id": 5,
+    "title": "Chat Uygulaması",
+    "description": "WebSocket ile gerçek zamanlı mesajlaşma.",
+    "tech": ["React", "Socket.io", "Express"],
+    "year": 2023,
+    "category": "fullstack",
+    "featured": true,
+    "image": "/vite.svg"
+  },
+  {
+    "id": 6,
+    "title": "Restoran Otomasyonu",
+    "description": "Restoran sipariş ve masa yönetimini tek bir panelden takip etmeyi sağlayan otomasyon sistemi.",
+    "tech": ["C#", "DevExpress"],
+    "year": 2023,
+    "category": "backend",
+    "featured": true,
+    "image": "/vite.svg"
+  },
+  {
+    "id": 7,
+    "title": "2. El Kitap Satış Uygulaması",
+    "description": "Kullanıcıların kitapları ilana koyabildiği, kategorilere göre arayıp satın alabildiği web uygulaması.",
+    "tech": ["HTML", "CSS", "JavaScript"],
+    "year": 2024,
+    "category": "frontend",
+    "featured": false,
+    "image": "/vite.svg"
+  },
+  {
+    "id": 8,
+    "title": "Duygusal Navigasyon Projesi",
+    "description": "Kullanıcı duygu durumuna göre arayüzdeki renkleri ve önerilen içerikleri değiştiren deneyim odaklı navigasyon.",
+    "tech": ["React", "TypeScript"],
+    "year": 2024,
+    "category": "frontend",
+    "featured": true,
+    "image": "/vite.svg"
+  }
+]
